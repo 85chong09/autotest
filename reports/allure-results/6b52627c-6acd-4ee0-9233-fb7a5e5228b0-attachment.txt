@@ -1,0 +1,9 @@
+2026-04-21 22:08:56,431 - test_logger - INFO - 执行 Bandit 扫描命令: bandit -r . -c ./security/bandit.yaml -f json -o reports/bandit_report.json
+2026-04-21 22:08:57,372 - test_logger - INFO - Bandit 扫描输出: 
+2026-04-21 22:08:57,372 - test_logger - ERROR - Bandit 扫描错误: [main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: reports/bandit_report.json
+
+2026-04-21 22:08:57,483 - test_logger - ERROR - 测试用例 test_code_security 执行失败

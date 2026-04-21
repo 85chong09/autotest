@@ -1,0 +1,9 @@
+[32mINFO    [0m test_logger:decorators.py:10 开始执行函数: post
+[32mINFO    [0m test_logger:api_base.py:53 响应状态码: 201
+[32mINFO    [0m test_logger:api_base.py:54 响应内容: {
+  "name": "John Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "id": 11
+}
+[32mINFO    [0m test_logger:decorators.py:14 函数 post 执行成功，耗时: 0.69秒

@@ -1,0 +1,26 @@
+[32mINFO    [0m test_logger:decorators.py:10 开始执行函数: get
+[32mINFO    [0m test_logger:api_base.py:53 响应状态码: 200
+[32mINFO    [0m test_logger:api_base.py:54 响应内容: {
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+}
+[32mINFO    [0m test_logger:decorators.py:14 函数 get 执行成功，耗时: 0.07秒
