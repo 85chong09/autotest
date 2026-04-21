@@ -1,0 +1,5 @@
+2026-04-21 18:56:59,865 - test_logger - INFO - 执行 OWASP ZAP 扫描命令: zap-cli quick-scan --self-contained --start-options '-config api.disablekey=true' https://jsonplaceholder.typicode.com
+2026-04-21 18:56:59,982 - test_logger - INFO - OWASP ZAP 扫描输出: 
+2026-04-21 18:56:59,982 - test_logger - ERROR - OWASP ZAP 扫描错误: 'zap-cli' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+

@@ -1,0 +1,15 @@
+2026-04-21 18:56:57,411 - test_logger - INFO - 执行 pip-audit 扫描命令: pip-audit -r requirements.txt -f json -o reports/pip_audit_report.json
+2026-04-21 18:56:59,851 - test_logger - INFO - pip-audit 扫描输出: 
+2026-04-21 18:56:59,851 - test_logger - ERROR - pip-audit 扫描错误: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Scripts\pip-audit.exe\__main__.py", line 2, in <module>
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\pip_audit\_cli.py", line 27, in <module>
+    from pip_audit._format import (
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\pip_audit\_format\__init__.py", line 6, in <module>
+    from .cyclonedx import CycloneDxFormat
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\pip_audit\_format\cyclonedx.py", line 14, in <module>
+    from cyclonedx.parser import BaseParser
+ModuleNotFoundError: No module named 'cyclonedx.parser'
+
+2026-04-21 18:56:59,857 - test_logger - ERROR - 测试用例 test_dependency_security 执行失败
