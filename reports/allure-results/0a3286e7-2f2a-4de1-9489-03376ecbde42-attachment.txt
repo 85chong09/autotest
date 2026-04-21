@@ -1,9 +1,0 @@
-[32mINFO    [0m test_logger:test_security.py:16 执行 Bandit 扫描命令: bandit -r . -c ./security/bandit.yaml -f json -o reports/bandit_report.json
-[32mINFO    [0m test_logger:test_security.py:18 Bandit 扫描输出: 
-[1m[31mERROR   [0m test_logger:test_security.py:19 Bandit 扫描错误: Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Scripts\bandit.exe\__main__.py", line 2, in <module>
-  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\bandit\__init__.py", line 5, in <module>
-    import pbr.version
-ModuleNotFoundError: No module named 'pbr'

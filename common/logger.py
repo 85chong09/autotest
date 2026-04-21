@@ -3,7 +3,15 @@ import os
 from datetime import datetime
 
 class Logger:
-    def __init__(self):
+    _instance = None
+    
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super(Logger, cls).__new__(cls)
+            cls._instance._initialize()
+        return cls._instance
+    
+    def _initialize(self):
         self.log_dir = os.path.join(os.path.dirname(__file__), "..", "reports", "logs")
         os.makedirs(self.log_dir, exist_ok=True)
         

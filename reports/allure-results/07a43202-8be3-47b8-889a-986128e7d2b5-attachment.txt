@@ -1,0 +1,9 @@
+2026-04-21 22:08:55,131 - test_logger - INFO - 开始执行函数: post
+2026-04-21 22:08:55,820 - test_logger - INFO - 响应状态码: 201
+2026-04-21 22:08:55,821 - test_logger - INFO - 响应内容: {
+  "name": "John Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "id": 11
+}
+2026-04-21 22:08:55,823 - test_logger - INFO - 函数 post 执行成功，耗时: 0.69秒
