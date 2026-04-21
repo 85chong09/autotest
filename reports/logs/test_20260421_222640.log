@@ -1,6 +1,6 @@
-2026-04-21 22:08:54,504 - test_logger - INFO - 开始执行函数: get
-2026-04-21 22:08:55,041 - test_logger - INFO - 响应状态码: 200
-2026-04-21 22:08:55,042 - test_logger - INFO - 响应内容: [
+2026-04-21 22:26:41,778 - test_logger - INFO - 开始执行函数: get
+2026-04-21 22:26:43,038 - test_logger - INFO - 响应状态码: 200
+2026-04-21 22:26:43,038 - test_logger - INFO - 响应内容: [
   {
     "id": 1,
     "name": "Leanne Graham",
@@ -232,4 +232,50 @@
     }
   }
 ]
-2026-04-21 22:08:55,044 - test_logger - INFO - 函数 get 执行成功，耗时: 0.54秒
+2026-04-21 22:26:43,042 - test_logger - INFO - 函数 get 执行成功，耗时: 1.26秒
+2026-04-21 22:26:43,052 - test_logger - INFO - 开始执行函数: get
+2026-04-21 22:26:43,129 - test_logger - INFO - 响应状态码: 200
+2026-04-21 22:26:43,130 - test_logger - INFO - 响应内容: {
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+}
+2026-04-21 22:26:43,131 - test_logger - INFO - 函数 get 执行成功，耗时: 0.08秒
+2026-04-21 22:26:43,143 - test_logger - INFO - 开始执行函数: post
+2026-04-21 22:26:43,858 - test_logger - INFO - 响应状态码: 201
+2026-04-21 22:26:43,858 - test_logger - INFO - 响应内容: {
+  "name": "John Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "id": 11
+}
+2026-04-21 22:26:43,879 - test_logger - INFO - 函数 post 执行成功，耗时: 0.74秒
+2026-04-21 22:26:43,890 - test_logger - INFO - 开始执行函数: put
+2026-04-21 22:26:44,657 - test_logger - INFO - 响应状态码: 200
+2026-04-21 22:26:44,657 - test_logger - INFO - 响应内容: {
+  "name": "Jane Doe",
+  "id": 1
+}
+2026-04-21 22:26:44,658 - test_logger - INFO - 函数 put 执行成功，耗时: 0.77秒
+2026-04-21 22:26:44,665 - test_logger - INFO - 开始执行函数: delete
+2026-04-21 22:26:45,025 - test_logger - INFO - 响应状态码: 200
+2026-04-21 22:26:45,025 - test_logger - INFO - 响应内容: {}
+2026-04-21 22:26:45,027 - test_logger - INFO - 函数 delete 执行成功，耗时: 0.36秒

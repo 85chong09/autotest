@@ -232,4 +232,4 @@
     }
   }
 ]
-[32mINFO    [0m test_logger:decorators.py:14 函数 get 执行成功，耗时: 0.54秒
+[32mINFO    [0m test_logger:decorators.py:14 函数 get 执行成功，耗时: 1.26秒

@@ -1,7 +1,0 @@
-[32mINFO    [0m test_logger:test_security.py:16 执行 Bandit 扫描命令: bandit -r . -c ./security/bandit.yaml -f json -o reports/bandit_report.json
-[32mINFO    [0m test_logger:test_security.py:18 Bandit 扫描输出: 
-[1m[31mERROR   [0m test_logger:test_security.py:19 Bandit 扫描错误: [main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None
-[json]	INFO	JSON output written to file: reports/bandit_report.json

@@ -11,3 +11,11 @@ bandit==1.7.5
 pip-audit==2.5.0
 pyyaml==6.0.1
 python-dotenv==1.0.0
+pbr==5.11.1
+cyclonedx-python-lib==2.7.0
+configargparse==1.7.5
+numpy==1.26.4
+gevent==23.9.1
+
+
+

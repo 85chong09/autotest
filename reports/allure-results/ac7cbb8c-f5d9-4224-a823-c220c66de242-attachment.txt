@@ -1,6 +1,6 @@
-[32mINFO    [0m test_logger:decorators.py:10 开始执行函数: get
-[32mINFO    [0m test_logger:api_base.py:53 响应状态码: 200
-[32mINFO    [0m test_logger:api_base.py:54 响应内容: {
+2026-04-21 22:26:43,052 - test_logger - INFO - 开始执行函数: get
+2026-04-21 22:26:43,129 - test_logger - INFO - 响应状态码: 200
+2026-04-21 22:26:43,130 - test_logger - INFO - 响应内容: {
   "id": 1,
   "name": "Leanne Graham",
   "username": "Bret",
@@ -23,4 +23,4 @@
     "bs": "harness real-time e-markets"
   }
 }
-[32mINFO    [0m test_logger:decorators.py:14 函数 get 执行成功，耗时: 0.07秒
+2026-04-21 22:26:43,131 - test_logger - INFO - 函数 get 执行成功，耗时: 0.08秒

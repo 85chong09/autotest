@@ -6,4 +6,4 @@
   "email": "john@example.com",
   "id": 11
 }
-[32mINFO    [0m test_logger:decorators.py:14 函数 post 执行成功，耗时: 0.69秒
+[32mINFO    [0m test_logger:decorators.py:14 函数 post 执行成功，耗时: 0.74秒

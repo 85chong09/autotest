@@ -1,7 +1,0 @@
-2026-04-21 22:08:55,833 - test_logger - INFO - 开始执行函数: put
-2026-04-21 22:08:56,117 - test_logger - INFO - 响应状态码: 200
-2026-04-21 22:08:56,117 - test_logger - INFO - 响应内容: {
-  "name": "Jane Doe",
-  "id": 1
-}
-2026-04-21 22:08:56,118 - test_logger - INFO - 函数 put 执行成功，耗时: 0.28秒

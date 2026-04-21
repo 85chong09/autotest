@@ -4,4 +4,4 @@
   "name": "Jane Doe",
   "id": 1
 }
-[32mINFO    [0m test_logger:decorators.py:14 函数 put 执行成功，耗时: 0.28秒
+[32mINFO    [0m test_logger:decorators.py:14 函数 put 执行成功，耗时: 0.77秒
