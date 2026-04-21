@@ -1,0 +1,4 @@
+[32mINFO    [0m test_logger:test_security.py:50 执行 OWASP ZAP 扫描命令: zap-cli quick-scan --self-contained --start-options '-config api.disablekey=true' https://jsonplaceholder.typicode.com
+[32mINFO    [0m test_logger:test_security.py:54 OWASP ZAP 扫描输出: 
+[1m[31mERROR   [0m test_logger:test_security.py:55 OWASP ZAP 扫描错误: 'zap-cli' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
