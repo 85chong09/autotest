@@ -1,8 +1,5 @@
 @echo off
-::当前目录
-set filepath=%cd%
-set reportpath=%filepath%\reports\allure-html
-set allurepath=%filepath%\allure\bin
-::进入目录并执行allure命令
-cd %allurepath%
-allure open %reportpath%
+::使用pytest生成allure报告
+pytest --alluredir=reports/allure-results
+::使用allure命令行工具生成并打开HTML报告
+allure serve reports/allure-results

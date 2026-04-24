@@ -6,6 +6,9 @@ __pycache__/
 # Test reports and logs
 reports/
 
+# Allure commandline tool
+allure/
+
 # IDE and editor files
 .vscode/
 .idea/
