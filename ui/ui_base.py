@@ -59,9 +59,31 @@ class UiBase:
     
     @log_function
     def screenshot(self, name=None):
-        screenshot_name = name or f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+        if name and not name.endswith('.png'):
+            screenshot_name = f"{name}.png"
+        else:
+            screenshot_name = name or f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
         screenshot_file = os.path.join(self.screenshot_path, screenshot_name)
         self.page.screenshot(path=screenshot_file)
         allure.attach.file(screenshot_file, name="截图", attachment_type=allure.attachment_type.PNG)
         logger.info(f"截图保存到: {screenshot_file}")
         return screenshot_file
+    
+    @log_function
+    def select_option(self, selector, value):
+        with allure.step(f"选择选项: {value} 到 {selector}"):
+            self.page.select_option(selector, value)
+    
+    @log_function
+    def locator(self, selector):
+        with allure.step(f"定位元素: {selector}"):
+            return self.page.locator(selector)
+    
+    @log_function
+    def text_content(self, selector):
+        with allure.step(f"获取元素文本: {selector}"):
+            return self.page.text_content(selector)
+    
+    @property
+    def url(self):
+        return self.page.url

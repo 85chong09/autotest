@@ -7,6 +7,7 @@ load_dotenv()
 class ConfigManager:
     def __init__(self):
         self.config_path = os.path.join(os.path.dirname(__file__), "..", "config", "config.yaml")
+        self.base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         self.load_config()
     
     def load_config(self):
@@ -42,5 +43,17 @@ class ConfigManager:
     
     def get_security_config(self):
         return self.config.get('security', {})
+    
+    def get_reports_path(self):
+        return os.path.join(self.base_path, 'reports')
+    
+    def get_allure_results_path(self):
+        return os.path.join(self.get_reports_path(), 'allure-results')
+    
+    def get_allure_html_path(self):
+        return os.path.join(self.get_reports_path(), 'allure-html')
+    
+    def get_backup_path(self):
+        return os.path.join(self.get_reports_path(), 'backup')
 
 config_manager = ConfigManager()
