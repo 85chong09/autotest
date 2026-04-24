@@ -6,6 +6,9 @@ __pycache__/
 # Test reports and logs
 reports/
 
+# Allure results directories
+allure-results/
+
 # Allure commandline tool
 allure/
 
