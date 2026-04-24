@@ -1,0 +1,38 @@
+environments:
+  dev:
+    base_url: "https://jsonplaceholder.typicode.com"
+    ui_url: "https://example.com"
+    app_url: "com.example.app"
+  test:
+    base_url: "https://jsonplaceholder.typicode.com"
+    ui_url: "https://example.com"
+    app_url: "com.example.app"
+  prod:
+    base_url: "https://jsonplaceholder.typicode.com"
+    ui_url: "https://example.com"
+    app_url: "com.example.app"
+
+api:
+  timeout: 30
+  retry: 3
+
+ui:
+  timeout: 60
+  screenshot_path: "./reports/screenshots"
+
+app:
+  timeout: 60
+  capabilities:
+    platformName: "Android"
+    deviceName: "emulator-5554"
+    appPackage: "com.example.app"
+    appActivity: "MainActivity"
+
+performance:
+  users: 10
+  spawn_rate: 1
+  run_time: "1m"
+
+security:
+  bandit_config: "./security/bandit.yaml"
+  zap_url: "http://localhost:8080"
