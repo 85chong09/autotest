@@ -56,28 +56,79 @@ class ReportUtils:
         import subprocess
         import shutil
         
+        if not os.path.exists(self.allure_results_path):
+            print(f"Allure results directory not found: {self.allure_results_path}")
+            print("Please run tests first to generate test results")
+            return False
+        
         if not os.path.exists(self.allure_html_path):
             os.makedirs(self.allure_html_path)
         
-        # 复制历史记录
         if os.path.exists(self.allure_history_path):
             target_history = os.path.join(self.allure_results_path, 'history')
             self.copy_history(self.allure_history_path, target_history)
         
-        # 生成报告
-        try:
-            subprocess.run(
-                ['allure', 'generate', self.allure_results_path, '-o', self.allure_html_path, '--clean'],
-                check=True
-            )
-            return True
-        except FileNotFoundError:
-            # 如果allure命令不存在，跳过报告生成
-            print("Allure command not found, skipping report generation")
+        allure_commands = [
+            os.path.join(self.base_path, 'tools', 'allure', 'bin', 'allure.bat'),
+            'allure'
+        ]
+        
+        allure_cmd = None
+        for cmd in allure_commands:
+            try:
+                result = subprocess.run(
+                    [cmd, '--version'],
+                    capture_output=True,
+                    text=True
+                )
+                if result.returncode == 0:
+                    allure_cmd = cmd
+                    print(f"Found Allure command: {allure_cmd}")
+                    break
+            except FileNotFoundError:
+                continue
+        
+        if not allure_cmd:
+            print("=" * 60)
+            print("WARNING: Allure command not found")
+            print("=" * 60)
+            print()
+            print("Allure report generation requires Java and Allure Commandline.")
+            print()
+            print("Option 1: Install Java and Allure Commandline")
+            print("  - Download Java: https://adoptium.net/")
+            print("  - Download Allure: https://github.com/allure-framework/allure2/releases")
+            print("  - Or use the local Allure at: tools/allure/bin/allure.bat")
+            print("    (requires Java to be installed)")
+            print()
+            print("Option 2: Use HTTP server to view existing reports")
+            print("  - Run: python view_allure_report.py")
+            print("  - (requires allure-report directory to exist)")
+            print()
+            print("Option 3: Use online Allure viewer")
+            print("  - Upload allure-results directory to online viewer")
+            print()
+            print("=" * 60)
+            print("Test results are saved in:")
+            print(f"  {self.allure_results_path}")
+            print("=" * 60)
             return False
-        except subprocess.CalledProcessError:
-            # 如果allure命令执行失败，跳过报告生成
-            print("Allure report generation failed")
+        
+        try:
+            print(f"Generating Allure report using: {allure_cmd}")
+            result = subprocess.run(
+                [allure_cmd, 'generate', self.allure_results_path, '-o', self.allure_html_path, '--clean'],
+                capture_output=True,
+                text=True
+            )
+            if result.returncode == 0:
+                print(f"Allure report generated successfully: {self.allure_html_path}")
+                return True
+            else:
+                print(f"Allure report generation failed: {result.stderr}")
+                return False
+        except Exception as e:
+            print(f"Allure report generation failed: {e}")
             return False
     
     def open_allure_report(self):

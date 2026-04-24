@@ -2,10 +2,12 @@ pytest==7.4.0
 pytest-xdist==3.3.1
 pytest-rerunfailures==12.0
 allure-pytest==2.13.2
+allure-combine==1.0.11
 requests==2.31.0
 playwright==1.37.0
 appium-python-client==2.10.0
 airtest==1.3.4
+opencv-contrib-python==4.6.0.66
 locust==2.26.0
 bandit==1.7.5
 pip-audit==2.5.0
@@ -16,6 +18,9 @@ cyclonedx-python-lib==2.7.0
 configargparse==1.7.5
 numpy==1.26.4
 gevent==23.9.1
+Pillow==10.2.0
+Jinja2==3.1.3
+psutil==5.9.8
 
 
 
