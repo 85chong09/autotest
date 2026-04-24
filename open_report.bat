@@ -1,37 +1,31 @@
 @echo off
-REM Allure Report Viewer (No dependencies)
-REM This script opens the Allure report directly in browser
 
-set "REPORT_DIR=D:\apiframework\allure_sigle\allure_html"
+setlocal enabledelayedexpansion
 
-echo === Allure Report Viewer ===
-echo Checking report files...
-
-REM Check if report directory exists
-if not exist "%REPORT_DIR%" (
-    echo ERROR: Report directory not found: %REPORT_DIR%
-    echo Please ensure Allure report is generated in allure_html directory
-    pause
-    exit /b 1
+:: 查找Chrome路径
+set "chrome_path="
+for /f "tokens=2*" %%A in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" /ve 2^>nul') do (
+    if "%%A"=="REG_SZ" (
+        set "chrome_path=%%B"
+    )
 )
 
-REM Check if index.html exists
-if not exist "%REPORT_DIR%\index.html" (
-    echo ERROR: Report file not found: %REPORT_DIR%\index.html
-    echo Please ensure Allure report is generated correctly
-    pause
-    exit /b 1
+:: 查找Edge路径
+set "edge_path="
+for /f "tokens=2*" %%A in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe" /ve 2^>nul') do (
+    if "%%A"=="REG_SZ" (
+        set "edge_path=%%B"
+    )
 )
 
-echo Opening Allure report...
-
-REM Open the HTML file directly
-start "Allure Report" "%REPORT_DIR%\index.html"
-
-echo Allure report opened!
-echo Note: Directly opening HTML file may have limited functionality due to browser security restrictions.
-echo For full functionality, use HTTP server method.
-
-echo.
-echo Press any key to exit...
-pause >nul
+:: 确定使用的浏览器
+if defined chrome_path (
+    echo 使用Chrome浏览器打开报告
+    "%chrome_path%" --disable-web-security --user-data-dir="%~dp0\tmp" "%~dp0\allure-report\index.html"
+) else if defined edge_path (
+    echo 使用Edge浏览器打开报告
+    "%edge_path%" --disable-web-security --user-data-dir="%~dp0\tmp" "%~dp0\allure-report\index.html"
+) else (
+    echo 未找到Chrome或Edge浏览器
+    pause
+)
